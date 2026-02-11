@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Erni 💘 ¿San Valentín?</title>
+  <style>
+    :root{
+      --bg1:#ffdde1;
+      --bg2:#ee9ca7;
+      --card:#ffffffcc;
+      --text:#2b2b2b;
+      --yes:#22c55e;
+      --no:#ef4444;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top, var(--bg1), var(--bg2));
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      color:var(--text);
+      overflow:hidden;
+    }
+    .card{
+      width:min(720px, 100%);
+      background:var(--card);
+      border:1px solid #ffffff80;
+      backdrop-filter: blur(8px);
+      border-radius:24px;
+      padding:28px;
+      box-shadow: 0 12px 40px #0000001f;
+      position:relative;
+    }
+    h1{margin:0 0 8px; font-size: clamp(28px, 4vw, 40px);}
+    p{margin:10px 0; line-height:1.5; font-size: clamp(16px, 2.2vw, 18px);}
+    .hearts{
+      position:absolute; inset:-40px;
+      pointer-events:none;
+      opacity:.25;
+      filter: blur(.2px);
+      background:
+        radial-gradient(circle at 10% 20%, #ff4d6d 0 8px, transparent 9px),
+        radial-gradient(circle at 80% 30%, #ff758f 0 10px, transparent 11px),
+        radial-gradient(circle at 30% 80%, #ff4d6d 0 7px, transparent 8px),
+        radial-gradient(circle at 70% 85%, #ff758f 0 9px, transparent 10px);
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float{50%{transform: translateY(10px)}}
+    .buttons{
+      margin-top:18px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    button{
+      border:0;
+      padding:12px 18px;
+      border-radius:999px;
+      font-weight:700;
+      cursor:pointer;
+      font-size:16px;
+      box-shadow: 0 10px 20px #00000014;
+      transition: transform .08s ease;
+    }
+    button:active{transform: scale(.98)}
+    #yesBtn{background:var(--yes); color:white;}
+    #noBtn{background:var(--no); color:white; position:relative;}
+    .note{
+      margin-top:14px;
+      font-size:14px;
+      opacity:.8;
+    }
+    .result{
+      display:none;
+      margin-top:18px;
+      padding:16px;
+      border-radius:18px;
+      background:#ffffffb3;
+      border:1px solid #ffffffa6;
+    }
+    .result strong{font-size:18px}
+    .badge{
+      display:inline-block;
+      margin-top:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:#0000000d;
+      font-weight:700;
+    }
+    .tiny{
+      font-size:13px;
+      opacity:.85;
+      margin-top:8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="hearts"></div>
+
+    <h1>Erni 💘</h1>
+    <p>
+      holaaa mi papona hermosa te hice esta pagina porque quiero pedirte algo muuuy importante... y no se me ocurría una forma más linda de hacerlo que esta. 
+      <strong>¿queres ser mi San Valentín?</strong>
+    </p>
+    <p>
+      Conmigo no van a faltar risas, amor, ni momentos lindos.
+      Te amo <strong>muchisiiiimo</strong> y me encantaría que digas que sí.
+    </p>
+    <p>
+      Ya falta poquito para vernos… estamos lejos por ahora por un largo tiempo pero seamos sinceros, venimos recontra bien, pero vos y yo somos mucho mejor pareja cerca porque funcionamos asi y nuestro lengiaje del amor es el contacto fisico, te amo.
+
+    </p>
+
+    <div class="buttons">
+      <button id="yesBtn">Sí 💘</button>
+      <button id="noBtn">No 🙃</button>
+    </div>
+
+    <div class="note">Tip: el “No” ni pases el mouse arriba del no porque no podes jiji</div>
+
+    <div class="result" id="result">
+      <strong>SIIII TE AMOOOOO </strong>
+      <div class="badge">Oficialmente: Erni + Juli = San Valentin</div>
+      <div class="tiny">
+        Prometo: risas, amor, y verte apenas se terminen las vacaciones. Te amo.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn  = document.getElementById("noBtn");
+    const result = document.getElementById("result");
+
+    let noCount = 0;
+
+    function moveNoButton(){
+      noCount++;
+      const padding = 20;
+      const maxX = window.innerWidth  - noBtn.offsetWidth  - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      const x = Math.max(padding, Math.floor(Math.random() * maxX));
+      const y = Math.max(padding, Math.floor(Math.random() * maxY));
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+
+      if (noCount === 2) noBtn.textContent = "No (segura?) 😅";
+      if (noCount === 4) noBtn.textContent = "No (no me hagas esto) 🥲";
+      if (noCount === 6) noBtn.textContent = "Ok basta, apretá Sí 😤💘";
+    }
+
+    // Se escapa al pasar el mouse (desktop) o al tocar (móvil)
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("click", (e) => { e.preventDefault(); moveNoButton(); });
+
+    yesBtn.addEventListener("click", () => {
+      result.style.display = "block";
+      // desactivar el no para que no moleste
+      noBtn.style.display = "none";
+      yesBtn.textContent = "Sí confirmado 💘";
+      yesBtn.disabled = true;
+
+      // mini confeti simple
+      for (let i=0;i<30;i++){
+        const s = document.createElement("div");
+        s.textContent = ["💘","✨","❤️","🥰"][Math.floor(Math.random()*4)];
+        s.style.position="fixed";
+        s.style.left = (Math.random()*100)+"vw";
+        s.style.top  = "-20px";
+        s.style.fontSize = (14 + Math.random()*18)+"px";
+        s.style.transition = "transform 1.6s ease, opacity 1.6s ease";
+        document.body.appendChild(s);
+        requestAnimationFrame(()=> {
+          s.style.transform = `translateY(${110+Math.random()*30}vh) rotate(${Math.random()*360}deg)`;
+          s.style.opacity = "0";
+        });
+        setTimeout(()=>s.remove(), 1700);
+      }
+    });
+  </script>
+</body>
+</html>
